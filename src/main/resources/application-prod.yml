@@ -1,0 +1,75 @@
+spring:
+  application:
+    name: order-processing-service
+
+  # Production Database Configuration (PostgreSQL example)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/c2pdb
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:password}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+
+  # JPA Configuration
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # Async Configuration
+  task:
+    execution:
+      pool:
+        core-size: 10
+        max-size: 20
+        queue-capacity: 200
+      thread-name-prefix: async-
+
+# Server Configuration
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /api
+
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# Application Specific Configuration
+app:
+  backend:
+    systems:
+      - name: provisioning-system-1
+        url: ${BACKEND_SYSTEM_1_URL:http://backend1.example.com/provision}
+        enabled: true
+      - name: provisioning-system-2
+        url: ${BACKEND_SYSTEM_2_URL:http://backend2.example.com/provision}
+        enabled: true
+      - name: provisioning-system-3
+        url: ${BACKEND_SYSTEM_3_URL:http://backend3.example.com/provision}
+        enabled: true
+
+  async:
+    enabled: true
+    timeout: 30000
+
+# Logging Configuration
+logging:
+  level:
+    com.orderservice: INFO
+    org.springframework.web: WARN
+    org.hibernate: WARN
+  file:
+    name: logs/order-service.log

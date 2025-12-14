@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: order-processing-service-test
+
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+  h2:
+    console:
+      enabled: false
+
+logging:
+  level:
+    com.orderservice: DEBUG
